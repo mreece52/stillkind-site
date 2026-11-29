@@ -104,7 +104,7 @@
 </div>
 
 <script>
-  var messages = [
+var legacyMessages = [
     "You showed up today. That counts more than you think.",
     "Text the friend who went quiet. Just \"thinking of you\" is plenty.",
     "Drink some water. Eat something real. You're a houseplant with opinions.",
@@ -137,14 +137,100 @@
     "If nobody told you today: you're doing better than you think."
   ];
 
-  function dayOfYear(d) {
-    var start = new Date(d.getFullYear(), 0, 0);
-    var diff = d - start;
-    return Math.floor(diff / 86400000);
+  var schedule = {
+    "2026-11-30": "Be nice to someone today. Be weird about it if you have to.",
+    "2026-12-01": "Everybody's winging it. The confident ones just make better eye contact.",
+    "2026-12-02": "Text them back. Yes, that one. It's been nine days.",
+    "2026-12-03": "You're not behind. There's no race, and nobody's keeping score.",
+    "2026-12-04": "Be the person your dog thinks you are.",
+    "2026-12-05": "Let the other driver in. You'll get there at roughly the same time.",
+    "2026-12-06": "Not everything needs a hot take. Try a warm one.",
+    "2026-12-07": "Drink water. Go outside. Look at a tree. That's the whole plan.",
+    "2026-12-08": "Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.",
+    "2026-12-09": "Your inner critic is a terrible roommate. Stop paying their rent.",
+    "2026-12-10": "Say the nice thing out loud. Thinking it doesn't count.",
+    "2026-12-11": "Forgive someone today. Start with yourself. It's less awkward.",
+    "2026-12-12": "Nobody has it figured out. Some people just have better lighting.",
+    "2026-12-13": "Do one good thing for someone who'll never know it was you.",
+    "2026-12-14": "The world is more than your digital presence. Go touch grass and breathe deep.",
+    "2026-12-15": "That person you can't stand is having a day too. Annoying, right?",
+    "2026-12-16": "Rest isn't quitting. Take the nap.",
+    "2026-12-17": "Be the friend you'd want when your life is on fire.",
+    "2026-12-18": "You can be a work in progress and still be a good time.",
+    "2026-12-19": "Cancel the plan that drains you. Keep the one that fills you up.",
+    "2026-12-20": "People will come and go from your life. Be happy they stopped by.",
+    "2026-12-21": "Longest night of the year. Be somebody's tiny light. Cheesy? Yes. Also true.",
+    "2026-12-22": "Family is a lot. Breathe, pass the potatoes, love them anyway.",
+    "2026-12-23": "Follow through with something today. It doesn't matter if it's big or small. Just follow through.",
+    "2026-12-24": "Whatever you celebrate or don't, somebody out there is on their own tonight. Text them. Be their Christmas miracle.",
+    "2026-12-25": "Merry Christmas. Or happy Friday, if that's your thing. Either way, be good to each other.",
+    "2026-12-26": "Leftovers, feelings, and a mild family hangover. Be gentle with all three.",
+    "2026-12-27": "It's that weird week where nobody knows what day it is. Be nice anyway.",
+    "2026-12-28": "Think of the person who made your year better. Tell them today.",
+    "2026-12-29": "This year was a lot, and you're still here. Take a victory lap.",
+    "2026-12-30": "Leave the unfinished stuff in 2026. It was always going to be a lot.",
+    "2026-12-31": "You made it through this year. Not everybody did. Be proud, be kind, and go make the next one count.",
+    "2027-01-01": "New year. Same you, just kinder, braver, and a lot less sorry about it.",
+    "2027-01-02": "Nobody's ever ready. Do it scared.",
+    "2027-01-03": "You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.",
+    "2027-01-04": "Rock bottom taught you something. Use it. Don't just survive it.",
+    "2027-01-05": "Be so consistently kind it becomes your reputation.",
+    "2027-01-06": "You don't need a new you. You need one kinder day, then another.",
+    "2027-01-07": "Hard times are real. So is the hand that reaches out. Be that hand.",
+    "2027-01-08": "Still kind. Still here. Still not done."
+  };
+
+  var evergreen = [
+    "Be nice to someone today. Be weird about it if you have to.",
+    "Everybody's winging it. The confident ones just make better eye contact.",
+    "Text them back. Yes, that one. It's been nine days.",
+    "You're not behind. There's no race, and nobody's keeping score.",
+    "Be the person your dog thinks you are.",
+    "Let the other driver in. You'll get there at roughly the same time.",
+    "Not everything needs a hot take. Try a warm one.",
+    "Drink water. Go outside. Look at a tree. That's the whole plan.",
+    "Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.",
+    "Your inner critic is a terrible roommate. Stop paying their rent.",
+    "Say the nice thing out loud. Thinking it doesn't count.",
+    "Forgive someone today. Start with yourself. It's less awkward.",
+    "Nobody has it figured out. Some people just have better lighting.",
+    "Do one good thing for someone who'll never know it was you.",
+    "The world is more than your digital presence. Go touch grass and breathe deep.",
+    "That person you can't stand is having a day too. Annoying, right?",
+    "Rest isn't quitting. Take the nap.",
+    "Be the friend you'd want when your life is on fire.",
+    "You can be a work in progress and still be a good time.",
+    "Cancel the plan that drains you. Keep the one that fills you up.",
+    "People will come and go from your life. Be happy they stopped by.",
+    "Follow through with something today. It doesn't matter if it's big or small. Just follow through.",
+    "Nobody's ever ready. Do it scared.",
+    "You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.",
+    "Rock bottom taught you something. Use it. Don't just survive it.",
+    "Be so consistently kind it becomes your reputation.",
+    "You don't need a new you. You need one kinder day, then another.",
+    "Hard times are real. So is the hand that reaches out. Be that hand.",
+    "Still kind. Still here. Still not done."
+  ];
+
+  function chicagoParts(d) {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+    var o = {};
+    p.forEach(function (x) { o[x.type] = x.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, key: o.year + '-' + o.month + '-' + o.day };
   }
 
-  var idx = dayOfYear(new Date()) % messages.length;
-  document.getElementById('message').textContent = messages[idx];
+  function pickMessage(now) {
+    var c = chicagoParts(now);
+    if (schedule[c.key]) return schedule[c.key];
+    var dayNum = Math.floor((Date.UTC(c.y, c.m - 1, c.d) - Date.UTC(c.y, 0, 0)) / 86400000);
+    if (c.key < "2026-11-30") return legacyMessages[dayNum % legacyMessages.length];
+    var daysAfter = Math.round((Date.UTC(c.y, c.m - 1, c.d) - Date.UTC(2027, 0, 9)) / 86400000);
+    return evergreen[((daysAfter % evergreen.length) + evergreen.length) % evergreen.length];
+  }
+
+  if (typeof document !== 'undefined') {
+    document.getElementById('message').textContent = pickMessage(new Date());
+  }
 </script>
 
 </body>
