@@ -1,237 +1,288 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='robots' content='noindex, nofollow'>
 <title>Today's Thing | Still Kind</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href='https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap' rel='stylesheet'>
 <style>
-  :root {
-    --ink: #17140F;
-    --cream: #F6F1E7;
-    --copper: #B5502E;
-    --muted: #8A8378;
-    --hairline: #2A251D;
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--ink);
-    font-family: 'Inter', sans-serif;
-  }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 24px;
-  }
-  .card {
-    max-width: 540px;
-    width: 100%;
-    text-align: center;
-  }
-  .wordmark {
-    font-family: 'Lora', serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--cream);
-    margin-bottom: 6px;
-  }
-  .label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 36px;
-  }
-  .rule {
-    width: 36px;
-    height: 1.5px;
-    background: var(--copper);
-    margin: 0 auto 36px;
-  }
-  .message {
-    font-family: 'Lora', serif;
-    font-weight: 600;
-    font-size: clamp(24px, 5.5vw, 38px);
-    line-height: 1.4;
-    color: var(--cream);
-    margin: 0 0 48px;
-    min-height: 1.4em;
-  }
-  .btn {
-    display: inline-block;
-    background: var(--copper);
-    color: var(--cream);
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    padding: 14px 32px;
-    border-radius: 999px;
-    letter-spacing: 0.3px;
-    transition: opacity 0.15s ease;
-  }
-  .btn:hover { opacity: 0.85; }
-  .footer {
-    margin-top: 36px;
-    font-size: 11px;
-    letter-spacing: 0.5px;
-    color: var(--muted);
-  }
-  .help { margin-top:28px; padding-top:22px; border-top:1px solid var(--hairline); font-size:14px; line-height:1.6; color:#B9B2A6; }
-  .help a { color:#E39A78; font-weight:600; }
-  .home { display:inline-block; margin-top:18px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); text-decoration:none; }
-  .home:hover { color:var(--cream); }
-  .footer { color:#9C9588; }
+:root { --ink:#17140F; --cream:#F6F1E7; --copper:#B5502E; --muted:#8A8378; --hairline:#2A251D; --panel:#1F1B15; }
+* { box-sizing:border-box; }
+html, body { margin:0; min-height:100vh; background:var(--ink); font-family:'Inter',sans-serif; color:var(--cream); }
+body { display:flex; padding:32px 24px; }
+.card { max-width:540px; width:100%; text-align:center; margin:auto; }
+.wordmark { font-family:'Lora',serif; font-size:14px; font-weight:700; letter-spacing:2px; margin-bottom:6px; }
+.label { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-bottom:36px; }
+.rule { width:36px; height:1.5px; background:var(--copper); margin:0 auto 36px; }
+.message { font-family:'Lora',serif; font-weight:600; font-size:clamp(24px,5.5vw,38px); line-height:1.4; margin:0 0 20px; min-height:1.4em; }
+.footer { font-size:12px; letter-spacing:.5px; color:#9C9588; }
+.yourturn { margin-top:44px; padding-top:32px; border-top:1px solid var(--hairline); display:none; }
+.yt-label { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--copper); margin-bottom:12px; }
+.yt-q { font-family:'Lora',serif; font-weight:600; font-size:clamp(20px,4.4vw,26px); line-height:1.35; margin:0 0 8px; }
+.yt-sub { font-size:14px; color:#B9B2A6; line-height:1.6; margin:0 0 20px; }
+.btn { display:inline-block; background:var(--copper); color:var(--cream); font:inherit; font-weight:600; font-size:14px; padding:14px 32px; border:0; border-radius:999px; cursor:pointer; letter-spacing:.3px; transition:opacity .15s; }
+.btn:hover { opacity:.85; } .btn:disabled { opacity:.5; cursor:default; }
+.btn-ghost { background:none; border:1px solid #4A4338; color:var(--cream); padding:11px 24px; font-size:13px; }
+form { display:none; text-align:left; background:var(--panel); border:1px solid var(--hairline); border-radius:12px; padding:20px; margin-top:6px; }
+form.open { display:block; }
+label { display:block; font-size:12px; font-weight:600; letter-spacing:.4px; color:#CFC8BB; margin:0 0 6px; }
+textarea, input[type=text] { width:100%; background:var(--ink); color:var(--cream); border:1px solid #3A342A; border-radius:8px; padding:12px 14px; font:inherit; font-size:16px; }
+textarea { min-height:110px; resize:vertical; line-height:1.5; }
+textarea:focus, input[type=text]:focus { outline:2px solid var(--copper); outline-offset:1px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.count { font-size:12px; color:var(--muted); text-align:right; margin-top:4px; }
+.hp { position:absolute; left:-5000px; height:0; overflow:hidden; }
+.consent { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:13px; line-height:1.5; color:#B9B2A6; font-weight:400; letter-spacing:0; }
+.consent input { margin-top:3px; accent-color:var(--copper); }
+form .btn { display:block; width:100%; margin-top:18px; }
+.status { margin-top:12px; font-size:14px; line-height:1.5; min-height:1.4em; text-align:center; }
+.status.ok { color:#9FD3A8; } .status.err { color:#F0A58C; }
+.fine { font-size:12px; color:var(--muted); text-align:center; margin:8px 0 0; line-height:1.5; }
+.thanks { display:none; background:var(--panel); border:1px solid var(--hairline); border-radius:12px; padding:22px; margin-top:6px; color:#9FD3A8; font-size:15px; line-height:1.6; }
+.community { margin-top:44px; padding-top:32px; border-top:1px solid var(--hairline); display:none; }
+.voice-text { font-family:'Lora',serif; font-weight:600; font-size:clamp(18px,4vw,22px); line-height:1.45; margin:0 0 10px; }
+.by { font-size:13px; color:var(--muted); }
+.wall { display:none; text-align:left; gap:12px; margin-top:20px; }
+.wall.open { display:grid; }
+.msg { background:var(--panel); border:1px solid var(--hairline); border-left:3px solid var(--copper); border-radius:8px; padding:14px 16px; }
+.msg p { margin:0 0 6px; font-size:15px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.help { margin-top:36px; padding-top:22px; border-top:1px solid var(--hairline); font-size:14px; line-height:1.6; color:#B9B2A6; }
+.help a { color:#E39A78; font-weight:600; }
+.ig { display:inline-block; margin-top:22px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); text-decoration:none; border-bottom:1px solid #4A4338; padding-bottom:2px; }
+.home { display:block; margin-top:18px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+.home:hover, .ig:hover { color:var(--cream); }
+@media (max-width:480px) { .row { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
+<div class='card'>
+<div class='wordmark'>STILL KIND</div>
+<div class='label'>Today's Thing</div>
+<div class='rule'></div>
+<div class='message' id='message'>Loading something kind...</div>
+<div class='footer'>A new one every day. Scan again tomorrow.</div>
 
-<div class="card">
-  <div class="wordmark">STILL KIND</div>
-  <div class="label">Today's Thing</div>
-  <div class="rule"></div>
-  <div class="message" id="message">Loading something kind...</div>
-  <a class="btn" href="https://www.instagram.com/stillkindchi/" target="_blank" rel="noopener">Follow @stillkindchi</a>
-  <div class="footer">A new one every day. Scan again tomorrow.</div>
-  <div class="help">Today been a lot? Call or text <a href="tel:988">988</a>, the Suicide &amp; Crisis Lifeline. Free, confidential, 24/7.</div>
-  <a class="home" href="index.html">stillkind.co</a>
+<div class='yourturn' id='yourturn'>
+<div class='yt-label'>Your turn</div>
+<h2 class='yt-q'>What does kindness mean to you?</h2>
+<p class='yt-sub'>Leave a short note. We read every one before it goes live.</p>
+<button class='btn' id='open' type='button'>Leave a kindness note</button>
+<form id='form' novalidate>
+<label for='note'>Your note</label>
+<textarea id='note' maxlength='300' placeholder='Kindness is...'></textarea>
+<div class='count'><span id='n'>0</span>/300</div>
+<div class='row'>
+<div><label for='name'>First name (optional)</label><input type='text' id='name' maxlength='30' autocomplete='given-name'></div>
+<div><label for='city'>City (optional)</label><input type='text' id='city' maxlength='40' autocomplete='address-level2'></div>
+</div>
+<input type='checkbox' id='botcheck' class='hp' tabindex='-1' autocomplete='off' aria-hidden='true'>
+<label class='consent'><input type='checkbox' id='consent'><span>It's okay for Still Kind to share my note publicly with the name and city I entered, if any. I understand notes are reviewed first and may not be shared.</span></label>
+<button class='btn' id='send' type='submit'>Send my note</button>
+<div class='status' id='status' role='status' aria-live='polite'></div>
+<p class='fine'>Please leave out last names, phone numbers, and anything private.</p>
+</form>
+<div class='thanks' id='thanks'>Got it. Thank you. We read every note before it goes live.</div>
 </div>
 
+<div class='community' id='community'>
+<div class='yt-label'>From the community</div>
+<p class='voice-text' id='voiceText'></p>
+<div class='by' id='voiceBy'></div>
+<div style='margin-top:18px'><button class='btn btn-ghost' id='toggle' type='button'>Read more notes</button></div>
+<div class='wall' id='wall'></div>
+</div>
+
+<div class='help'>Today been a lot? Call or text <a href='tel:988'>988</a>, the Suicide &amp; Crisis Lifeline. Free, confidential, 24/7.</div>
+<a class='ig' href='https://www.instagram.com/stillkindchi/' target='_blank' rel='noopener'>Follow @stillkindchi</a>
+<a class='home' href='index.html'>stillkind.co</a>
+</div>
+
+<script src='notes-config.js'></script>
 <script>
-var legacyMessages = [
-    "You showed up today. That counts more than you think.",
-    "Text the friend who went quiet. Just \"thinking of you\" is plenty.",
-    "Drink some water. Eat something real. You're a houseplant with opinions.",
-    "You don't have to have it all figured out by tonight. Or this year.",
-    "Somebody is having a better day because you exist. Annoying, but true.",
-    "Hard days are allowed. So is asking for help on one.",
-    "You've survived every bad day so far. Undefeated record.",
-    "Compliment a stranger today. Worst case, you made it weird for three seconds.",
-    "Rest is not a reward you have to earn.",
-    "Your weird is somebody else's favorite thing about you. Lean in.",
-    "You walked in and the room got a little better. That's just science.",
-    "Small wins still count. Made the bed? Legend.",
-    "Ask the bartender their name. Then actually use it.",
-    "Nobody is thinking about that thing you said in 2019. Let it go.",
-    "You're allowed to leave early. You're allowed to stay home. You're allowed to come back.",
-    "Today's goal: be a little kinder to the person in the mirror.",
-    "Call your grandma. Or someone's grandma. Grandmas love a call.",
-    "Put the phone down for five minutes. You're more interesting than the feed.",
-    "Still here? Good. We like you here.",
-    "It's okay to not be okay today. Tomorrow gets a fresh start.",
-    "Be the reason someone's group chat says \"okay but that was so nice.\"",
-    "Check on your strong friend. They're tired too.",
-    "You could start a cult based on vibes alone. Please don't. But you could.",
-    "Hold the door. Let someone merge. Tip like you mean it.",
-    "Today will be dope. And if it isn't, tomorrow's on deck.",
-    "You're one good story away from becoming local folklore.",
-    "Say thank you out loud, by name, to someone who earned it.",
-    "Progress is still progress when it's slow.",
-    "Take the walk. Chicago weather is a suggestion.",
-    "If nobody told you today: you're doing better than you think."
-  ];
+var NOTES_KEY = (typeof window !== 'undefined' && window.SK_NOTES_KEY) || '';
 
-  var schedule = {
-    "2026-11-30": "Be nice to someone today. Be weird about it if you have to.",
-    "2026-12-01": "Everybody's winging it. The confident ones just make better eye contact.",
-    "2026-12-02": "Text them back. Yes, that one. It's been nine days.",
-    "2026-12-03": "You're not behind. There's no race, and nobody's keeping score.",
-    "2026-12-04": "Be the person your dog thinks you are.",
-    "2026-12-05": "Let the other driver in. You'll get there at roughly the same time.",
-    "2026-12-06": "Not everything needs a hot take. Try a warm one.",
-    "2026-12-07": "Drink water. Go outside. Look at a tree. That's the whole plan.",
-    "2026-12-08": "Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.",
-    "2026-12-09": "Your inner critic is a terrible roommate. Stop paying their rent.",
-    "2026-12-10": "Say the nice thing out loud. Thinking it doesn't count.",
-    "2026-12-11": "Forgive someone today. Start with yourself. It's less awkward.",
-    "2026-12-12": "Nobody has it figured out. Some people just have better lighting.",
-    "2026-12-13": "Do one good thing for someone who'll never know it was you.",
-    "2026-12-14": "The world is more than your digital presence. Go touch grass and breathe deep.",
-    "2026-12-15": "That person you can't stand is having a day too. Annoying, right?",
-    "2026-12-16": "Rest isn't quitting. Take the nap.",
-    "2026-12-17": "Be the friend you'd want when your life is on fire.",
-    "2026-12-18": "You can be a work in progress and still be a good time.",
-    "2026-12-19": "Cancel the plan that drains you. Keep the one that fills you up.",
-    "2026-12-20": "People will come and go from your life. Be happy they stopped by.",
-    "2026-12-21": "Longest night of the year. Be somebody's tiny light. Cheesy? Yes. Also true.",
-    "2026-12-22": "Family is a lot. Breathe, pass the potatoes, love them anyway.",
-    "2026-12-23": "Follow through with something today. It doesn't matter if it's big or small. Just follow through.",
-    "2026-12-24": "Whatever you celebrate or don't, somebody out there is on their own tonight. Text them. Be their Christmas miracle.",
-    "2026-12-25": "Merry Christmas. Or happy Friday, if that's your thing. Either way, be good to each other.",
-    "2026-12-26": "Leftovers, feelings, and a mild family hangover. Be gentle with all three.",
-    "2026-12-27": "It's that weird week where nobody knows what day it is. Be nice anyway.",
-    "2026-12-28": "Think of the person who made your year better. Tell them today.",
-    "2026-12-29": "This year was a lot, and you're still here. Take a victory lap.",
-    "2026-12-30": "Leave the unfinished stuff in 2026. It was always going to be a lot.",
-    "2026-12-31": "You made it through this year. Not everybody did. Be proud, be kind, and go make the next one count.",
-    "2027-01-01": "New year. Same you, just kinder, braver, and a lot less sorry about it.",
-    "2027-01-02": "Nobody's ever ready. Do it scared.",
-    "2027-01-03": "You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.",
-    "2027-01-04": "Rock bottom taught you something. Use it. Don't just survive it.",
-    "2027-01-05": "Be so consistently kind it becomes your reputation.",
-    "2027-01-06": "You don't need a new you. You need one kinder day, then another.",
-    "2027-01-07": "Hard times are real. So is the hand that reaches out. Be that hand.",
-    "2027-01-08": "Still kind. Still here. Still not done."
-  };
+var schedule = {
+'2026-11-30':`Be nice to someone today. Be weird about it if you have to.`,
+'2026-12-01':`Everybody's winging it. The confident ones just make better eye contact.`,
+'2026-12-02':`Text them back. Yes, that one. It's been nine days.`,
+'2026-12-03':`You're not behind. There's no race, and nobody's keeping score.`,
+'2026-12-04':`Be the person your dog thinks you are.`,
+'2026-12-05':`Let the other driver in. You'll get there at roughly the same time.`,
+'2026-12-06':`Not everything needs a hot take. Try a warm one.`,
+'2026-12-07':`Drink water. Go outside. Look at a tree. That's the whole plan.`,
+'2026-12-08':`Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.`,
+'2026-12-09':`Your inner critic is a terrible roommate. Stop paying their rent.`,
+'2026-12-10':`Say the nice thing out loud. Thinking it doesn't count.`,
+'2026-12-11':`Forgive someone today. Start with yourself. It's less awkward.`,
+'2026-12-12':`Nobody has it figured out. Some people just have better lighting.`,
+'2026-12-13':`Do one good thing for someone who'll never know it was you.`,
+'2026-12-14':`The world is more than your digital presence. Go touch grass and breathe deep.`,
+'2026-12-15':`That person you can't stand is having a day too. Annoying, right?`,
+'2026-12-16':`Rest isn't quitting. Take the nap.`,
+'2026-12-17':`Be the friend you'd want when your life is on fire.`,
+'2026-12-18':`You can be a work in progress and still be a good time.`,
+'2026-12-19':`Cancel the plan that drains you. Keep the one that fills you up.`,
+'2026-12-20':`People will come and go from your life. Be happy they stopped by.`,
+'2026-12-21':`Longest night of the year. Be somebody's tiny light. Cheesy? Yes. Also true.`,
+'2026-12-22':`Family is a lot. Breathe, pass the potatoes, love them anyway.`,
+'2026-12-23':`Follow through with something today. It doesn't matter if it's big or small. Just follow through.`,
+'2026-12-24':`Whatever you celebrate or don't, somebody out there is on their own tonight. Text them. Be their Christmas miracle.`,
+'2026-12-25':`Merry Christmas. Or happy Friday, if that's your thing. Either way, be good to each other.`,
+'2026-12-26':`Leftovers, feelings, and a mild family hangover. Be gentle with all three.`,
+'2026-12-27':`It's that weird week where nobody knows what day it is. Be nice anyway.`,
+'2026-12-28':`Think of the person who made your year better. Tell them today.`,
+'2026-12-29':`This year was a lot, and you're still here. Take a victory lap.`,
+'2026-12-30':`Leave the unfinished stuff in 2026. It was always going to be a lot.`,
+'2026-12-31':`You made it through this year. Not everybody did. Be proud, be kind, and go make the next one count.`,
+'2027-01-01':`New year. Same you, just kinder, braver, and a lot less sorry about it.`,
+'2027-01-02':`Nobody's ever ready. Do it scared.`,
+'2027-01-03':`You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.`,
+'2027-01-04':`Rock bottom taught you something. Use it. Don't just survive it.`,
+'2027-01-05':`Be so consistently kind it becomes your reputation.`,
+'2027-01-06':`You don't need a new you. You need one kinder day, then another.`,
+'2027-01-07':`Hard times are real. So is the hand that reaches out. Be that hand.`,
+'2027-01-08':`Still kind. Still here. Still not done.`
+};
 
-  var evergreen = [
-    "Be nice to someone today. Be weird about it if you have to.",
-    "Everybody's winging it. The confident ones just make better eye contact.",
-    "Text them back. Yes, that one. It's been nine days.",
-    "You're not behind. There's no race, and nobody's keeping score.",
-    "Be the person your dog thinks you are.",
-    "Let the other driver in. You'll get there at roughly the same time.",
-    "Not everything needs a hot take. Try a warm one.",
-    "Drink water. Go outside. Look at a tree. That's the whole plan.",
-    "Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.",
-    "Your inner critic is a terrible roommate. Stop paying their rent.",
-    "Say the nice thing out loud. Thinking it doesn't count.",
-    "Forgive someone today. Start with yourself. It's less awkward.",
-    "Nobody has it figured out. Some people just have better lighting.",
-    "Do one good thing for someone who'll never know it was you.",
-    "The world is more than your digital presence. Go touch grass and breathe deep.",
-    "That person you can't stand is having a day too. Annoying, right?",
-    "Rest isn't quitting. Take the nap.",
-    "Be the friend you'd want when your life is on fire.",
-    "You can be a work in progress and still be a good time.",
-    "Cancel the plan that drains you. Keep the one that fills you up.",
-    "People will come and go from your life. Be happy they stopped by.",
-    "Follow through with something today. It doesn't matter if it's big or small. Just follow through.",
-    "Nobody's ever ready. Do it scared.",
-    "You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.",
-    "Rock bottom taught you something. Use it. Don't just survive it.",
-    "Be so consistently kind it becomes your reputation.",
-    "You don't need a new you. You need one kinder day, then another.",
-    "Hard times are real. So is the hand that reaches out. Be that hand.",
-    "Still kind. Still here. Still not done."
-  ];
+var evergreen = [
+`Be nice to someone today. Be weird about it if you have to.`,
+`Everybody's winging it. The confident ones just make better eye contact.`,
+`Text them back. Yes, that one. It's been nine days.`,
+`You're not behind. There's no race, and nobody's keeping score.`,
+`Be the person your dog thinks you are.`,
+`Let the other driver in. You'll get there at roughly the same time.`,
+`Not everything needs a hot take. Try a warm one.`,
+`Drink water. Go outside. Look at a tree. That's the whole plan.`,
+`Adulthood is mostly being tired and pretending it's fine. Be nice to the other tired people.`,
+`Your inner critic is a terrible roommate. Stop paying their rent.`,
+`Say the nice thing out loud. Thinking it doesn't count.`,
+`Forgive someone today. Start with yourself. It's less awkward.`,
+`Nobody has it figured out. Some people just have better lighting.`,
+`Do one good thing for someone who'll never know it was you.`,
+`The world is more than your digital presence. Go touch grass and breathe deep.`,
+`That person you can't stand is having a day too. Annoying, right?`,
+`Rest isn't quitting. Take the nap.`,
+`Be the friend you'd want when your life is on fire.`,
+`You can be a work in progress and still be a good time.`,
+`Cancel the plan that drains you. Keep the one that fills you up.`,
+`People will come and go from your life. Be happy they stopped by.`,
+`Follow through with something today. It doesn't matter if it's big or small. Just follow through.`,
+`Nobody's ever ready. Do it scared.`,
+`You're allowed to outgrow people, places, and old versions of you. Wave kindly on the way out.`,
+`Rock bottom taught you something. Use it. Don't just survive it.`,
+`Be so consistently kind it becomes your reputation.`,
+`You don't need a new you. You need one kinder day, then another.`,
+`Hard times are real. So is the hand that reaches out. Be that hand.`,
+`Still kind. Still here. Still not done.`
+];
 
-  function chicagoParts(d) {
-    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
-    var o = {};
-    p.forEach(function (x) { o[x.type] = x.value; });
-    return { y: +o.year, m: +o.month, d: +o.day, key: o.year + '-' + o.month + '-' + o.day };
-  }
+function chicagoParts(d) {
+var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+var o = {};
+p.forEach(function (x) { o[x.type] = x.value; });
+return { y: +o.year, m: +o.month, d: +o.day, key: o.year + '-' + o.month + '-' + o.day };
+}
 
-  function pickMessage(now) {
-    var c = chicagoParts(now);
-    if (schedule[c.key]) return schedule[c.key];
-    var dayNum = Math.floor((Date.UTC(c.y, c.m - 1, c.d) - Date.UTC(c.y, 0, 0)) / 86400000);
-    if (c.key < "2026-11-30") return legacyMessages[dayNum % legacyMessages.length];
-    var daysAfter = Math.round((Date.UTC(c.y, c.m - 1, c.d) - Date.UTC(2027, 0, 9)) / 86400000);
-    return evergreen[((daysAfter % evergreen.length) + evergreen.length) % evergreen.length];
-  }
+function pickMessage(now) {
+var c = chicagoParts(now);
+if (schedule[c.key]) return schedule[c.key];
+var daysAfter = Math.round((Date.UTC(c.y, c.m - 1, c.d) - Date.UTC(2027, 0, 9)) / 86400000);
+return evergreen[((daysAfter % evergreen.length) + evergreen.length) % evergreen.length];
+}
 
-  if (typeof document !== 'undefined') {
-    document.getElementById('message').textContent = pickMessage(new Date());
-  }
+if (typeof document !== 'undefined') {
+(function () {
+var $ = function (id) { return document.getElementById(id); };
+$('message').textContent = pickMessage(new Date());
+
+var noteEl = $('note'), statusEl = $('status'), sendBtn = $('send');
+var PAGE = 12, shown = 0, all = [];
+
+function byline(m) {
+var parts = [];
+if (m.name) parts.push(m.name);
+if (m.city) parts.push(m.city);
+return parts.length ? parts.join(', ') : 'Anonymous';
+}
+function dayNumber() {
+var c = chicagoParts(new Date());
+return Math.floor(Date.UTC(c.y, c.m - 1, c.d) / 86400000);
+}
+function renderMore() {
+var wall = $('wall');
+all.slice(shown, shown + PAGE).forEach(function (m) {
+var card = document.createElement('div'); card.className = 'msg';
+var p = document.createElement('p'); p.textContent = m.message;
+var by = document.createElement('div'); by.className = 'by'; by.textContent = byline(m);
+card.appendChild(p); card.appendChild(by); wall.appendChild(card);
+});
+shown = Math.min(shown + PAGE, all.length);
+}
+function showCommunity(list) {
+all = (list || []).filter(function (m) { return m && m.message; });
+if (!all.length) return;
+var m = all[dayNumber() % all.length];
+$('voiceText').textContent = '“' + m.message + '”';
+$('voiceBy').textContent = byline(m);
+$('community').style.display = 'block';
+if (all.length < 2) $('toggle').style.display = 'none';
+}
+$('toggle').addEventListener('click', function () {
+var wall = $('wall');
+if (wall.classList.contains('open')) { wall.classList.remove('open'); this.textContent = 'Read more notes'; return; }
+if (!shown) renderMore();
+wall.classList.add('open'); this.textContent = 'Hide notes';
+});
+
+fetch('/content/notes/notes.json').then(function (r) { return r.json(); }).then(showCommunity).catch(function () {});
+
+if (NOTES_KEY) { $('yourturn').style.display = 'block'; }
+
+$('open').addEventListener('click', function () {
+$('form').classList.add('open');
+this.style.display = 'none';
+noteEl.focus();
+});
+noteEl.addEventListener('input', function () { $('n').textContent = noteEl.value.length; });
+
+$('form').addEventListener('submit', function (ev) {
+ev.preventDefault();
+statusEl.className = 'status';
+var note = noteEl.value.trim();
+if (note.length < 5) { statusEl.className = 'status err'; statusEl.textContent = 'Add a few more words first.'; return; }
+if (!$('consent').checked) { statusEl.className = 'status err'; statusEl.textContent = 'Please check the box so we know it is okay to share.'; return; }
+if ($('botcheck').checked) { return; }
+var last = +(localStorage.getItem('sk_last') || 0);
+if (Date.now() - last < 30000) { statusEl.className = 'status err'; statusEl.textContent = 'One at a time. Give it a few seconds.'; return; }
+sendBtn.disabled = true; statusEl.textContent = 'Sending...';
+var payload = {
+access_key: NOTES_KEY,
+subject: 'New Still Kind kindness note to review',
+from_name: 'Still Kind Today page',
+message: note,
+name: $('name').value.trim() || 'Anonymous',
+city: $('city').value.trim() || '(none)',
+consent: 'Yes, okay to share publicly'
+};
+fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+.then(function (r) { return r.json(); })
+.then(function (d) {
+if (!d || !d.success) { throw new Error('failed'); }
+localStorage.setItem('sk_last', String(Date.now()));
+$('form').classList.remove('open');
+$('thanks').style.display = 'block';
+noteEl.value = ''; $('n').textContent = '0'; $('consent').checked = false;
+sendBtn.disabled = false; statusEl.textContent = '';
+})
+.catch(function () {
+statusEl.className = 'status err';
+statusEl.textContent = 'That did not go through. Try again in a minute.';
+sendBtn.disabled = false;
+});
+});
+})();
+}
 </script>
-
 </body>
 </html>
